@@ -1,3 +1,13 @@
+---
+tags:
+  - 主题/复习
+  - 类型/周复习
+aliases:
+  - "Day49"
+  - "Week07"
+---
+
+# Day49 - Week7 Review 第七周综合复习
 
 ## 1. 学习目标
 
@@ -135,6 +145,8 @@ output = weights @ values
     
 - 矩阵乘法的形状不能直接逐项相乘。
     
+
+这个练习的分数是一维 Key 向量，`dim=0` 正好沿 Key 归一化。多个 Query 时见 [[notes/Day46 - Attention Mechanism 深入|Day46 的张量维度说明]]。
 
 ## 7. LLM Token Sampling
 
@@ -318,4 +330,9 @@ Tensor 基础通过 B 站视频与专项代码练习进行补习，不阻塞学�
 - Git 提交
     
 
-下一阶段：Week8 RAG 检索增强生成。
+下一阶段进入 [[notes/Day50 - RAG Basics|Day50 · RAG 检索增强生成]]。
+
+## 知识关联
+
+- [[maps/复习与实践|复习与实践]]
+- 本周学习记录 · [[notes/Day43 - Transformer 架构入门|Day43]] · [[notes/Day44 - Tokenization 分词技术|Day44]] · [[notes/Day45 - Embedding 词嵌入|Day45]] · [[notes/Day46 - Attention Mechanism 深入|Day46]] · [[notes/Day47 - LLM Basics 大语言模型基础|Day47]] · [[notes/Day48 - LLM Inference 本地大语言模型推理|Day48]]

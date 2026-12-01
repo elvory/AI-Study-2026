@@ -1,6 +1,15 @@
+---
+tags:
+  - 主题/Transformer
+  - 类型/每日笔记
+aliases:
+  - "Day48"
+---
+
+# Day48 - LLM Inference 本地大语言模型推理
 
 **学习阶段：** Week7  
-**学习状态：** 代码验收通过，待 Git 提交
+**学习状态：** 代码验收通过，已提交
 
 ## 1. 本地模型运行环境
 
@@ -108,7 +117,7 @@ model_inputs = tokenizer(
 - 已经应用 Chat Template 时，通常应避免重复添加特殊 Token。
     
 
-模型参数与输入张量应位于兼容的计算设备上。
+模型参数与输入张量应位于兼容的计算设备上。本笔记的推荐写法在模板渲染后显式传入 `add_special_tokens=False`，以免二次编码时重复添加特殊 Token。原练习脚本仍使用分词器默认设置。
 
 ## 6. model.generate()
 
@@ -126,7 +135,7 @@ with torch.no_grad():
 
 |参数|含义|
 |---|---|
-|max_new_tokens|最大新生成 Token 数|
+|max_new_tokens|新生成 Token 的上限，遇到结束条件时可提前停止|
 |do_sample|是否启用随机采样|
 |temperature|调节概率分布|
 |top_k|限制候选 Token 数量|
@@ -220,7 +229,7 @@ history_messages.append({
 })
 ```
 
-每次推理时将完整历史列表传入 Chat Template。
+本练习每一轮将完整历史交给 Chat Template 重新编码。历史越长，输入 Token 越多。后续做长度控制时，要为 `max_new_tokens` 预留空间，并按完整轮次裁剪或摘要早期消息，保留系统消息和当前问题。
 
 对话历史保存在内存中，程序退出后会丢失。
 
@@ -306,3 +315,13 @@ history_messages.append({
 **本日核心收获：**
 
 将 Transformer、Tokenization、Embedding、Attention 和 LLM 生成原理与实际工程应用联系起来，成功实现基于 Qwen 的本地多轮对话 AI 助手。
+
+## 参考资料
+
+- [Hugging Face Transformers · Chat templates](https://huggingface.co/docs/transformers/main/en/chat_templating)
+- [Hugging Face Transformers · Generation](https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+
+## 知识关联
+
+- [[maps/Transformer与LLM基础|Transformer 与 LLM 基础]]
+- 关联笔记 · [[notes/Day47 - LLM Basics 大语言模型基础|Day47 · 生成与采样]]

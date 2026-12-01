@@ -1,7 +1,16 @@
+---
+tags:
+  - 主题/Transformer
+  - 类型/每日笔记
+aliases:
+  - "Day44"
+---
+
+# Day44 - Tokenization 分词技术
 
 **学习阶段：** Week7  
 **学习日期：** 2026-11-16  
-**学习状态：** 代码验收通过，待 Git 收尾
+**学习状态：** 代码验收通过，已提交
 
 ## 1. Token 是什么？
 
@@ -95,7 +104,7 @@ BPE（Byte Pair Encoding）是一种常见的子词分词算法。
 - ac：1 次
     
 
-因此优先合并 ab。
+因此优先合并 `ab`。这里的频率统计发生在训练分词器时。使用现成的 Tokenizer 编码新文本时，会按已经学到的合并规则及其优先级切分文本。
 
 ## 6. Hugging Face Tokenizer 实践
 
@@ -165,7 +174,7 @@ print(decoded_text == sample_text)
 True
 ```
 
-说明编码和解码成功。
+这次样例成功往返。对于其他分词器或设置，文本归一化、清理空格或跳过特殊 Token 可能改变解码后的文本。
 
 ## 8. 本日知识总结
 
@@ -188,7 +197,7 @@ True
 
 ## 9. 下一步学习
 
-Day45：Embedding（词嵌入）
+[[notes/Day45 - Embedding 词嵌入|Day45 · Embedding 词嵌入]]
 
 学习内容：
 
@@ -204,3 +213,12 @@ Day45：Embedding（词嵌入）
 **本日总结：**
 
 通过 Day44 的学习，我理解了大语言模型如何将自然语言转换成 Token ID，并成功使用 Qwen Tokenizer 完成实际编码与解码，为后续学习 Embedding 和 RAG 奠定基础。
+
+## 参考资料
+
+- [Hugging Face · Byte-Pair Encoding tokenization](https://huggingface.co/learn/llm-course/chapter6/5)
+
+## 知识关联
+
+- [[maps/Transformer与LLM基础|Transformer 与 LLM 基础]]
+- 关联笔记 · [[notes/Day43 - Transformer 架构入门|Day43 · Transformer 架构]]

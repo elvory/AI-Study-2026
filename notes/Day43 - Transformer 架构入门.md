@@ -239,7 +239,7 @@ Language Model Head 输出的是分数，不是已经选好的 Token。自回归
 
 ## 12. 下一步学习
 
-Day44：Tokenization（分词技术）
+[[notes/Day44 - Tokenization 分词技术|Day44 · Tokenization 分词技术]]
 
 学习内容：
 

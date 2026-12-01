@@ -23,11 +23,12 @@
 | Day22–26 · 数据处理 | NumPy 数组运算与广播、Pandas 数据清洗与处理 |
 | Day27–35 · [机器学习](./maps/机器学习.md) | scikit-learn KNN、模型评估、交叉验证、GridSearchCV 和决策树 |
 | Day36–42 · [PyTorch 与深度学习](./maps/PyTorch与深度学习.md) | Tensor、自动求导、Dataset / DataLoader 和神经网络训练循环 |
-| Day43–47 · Transformer 与 LLM 基础 | Tokenization、Embedding、向量相似度检索、缩放点积注意力与 Token 采样 |
+| Day43–49 · [Transformer 与 LLM 基础](./maps/Transformer与LLM基础.md) | 分词、词嵌入、缩放点积注意力、Token 采样、本地多轮推理与 Week7 复盘 |
+| Day50 · [RAG 与知识库](./maps/RAG与知识库.md) | 关键词检索、参考资料拼接、本地 Qwen 推理与空检索提前退出 |
 
 ### 当前进度
 
-截至 2026-11-24，学习记录更新到 [Day47 · LLM 基础笔记](./notes/Day47%20-%20LLM%20Basics%20大语言模型基础.md)，包含用 PyTorch 模拟温度调节、Top-k 和 Top-p 采样的[代码练习](./code/day47_LLM%20basics/main.py)。后续学习方向包括 RAG 和 Agent 应用开发。
+截至 2026-12-01，学习记录更新到 [Day50 · RAG 基础](./notes/Day50%20-%20RAG%20Basics.md)。本次实践用关键词匹配为本地 Qwen 拼接参考资料，并在零命中时提前退出。下一步从读取真实文档开始建立知识库。
 
 ## 📂 Repository Structure
 

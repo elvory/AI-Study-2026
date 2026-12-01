@@ -1,15 +1,24 @@
+---
+tags:
+  - 主题/Transformer
+  - 类型/每日笔记
+aliases:
+  - "Day46"
+---
+
+# Day46 - Attention Mechanism 深入
 
 **学习阶段：** Week7  
 **学习日期：** 2026-11-22  
-**学习状态：** 代码验收通过，待 Git 提交
+**学习状态：** 代码验收通过，已提交
 
 ## 1. Attention 的核心公式
 
 Scaled Dot-Product Attention：
 
-[  
-Attention(Q,K,V)=Softmax\left(\frac{QK^T}{\sqrt{d_k}}\right)V  
-]
+$$
+\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\left(\frac{QK^{\mathsf T}}{\sqrt{d_k}}\right)V
+$$
 
 主要包含四个步骤：
 
@@ -44,7 +53,7 @@ attention_scores = query_vec @ key_matrix.T
 
 - 权重范围为 0～1。
     
-- 所有权重之和等于 1。
+- 对每个 Query，沿 Key 维归一化后的权重之和为 1。
     
 - 原始分数越大，转换后的权重也越大。
     
@@ -57,6 +66,8 @@ attention_weights = torch.softmax(
     dim=0
 )
 ```
+
+这里是单个 Query，`attention_scores` 只有一维，因此 `dim=0` 沿 Key 归一化。多个 Query 时，若分数形状为 `(查询数, Key 数)` 或尾部保持这个布局，用 `dim=-1` 对每个 Query 的 Key 独立归一化。
 
 ## 4. Attention 加权求和
 
@@ -82,9 +93,9 @@ V2 = [6,8]
 
 公式：
 
-[  
-ScaledScores=\frac{QK^T}{\sqrt{d_k}}  
-]
+$$
+\mathrm{ScaledScores}=\frac{QK^{\mathsf T}}{\sqrt{d_k}}
+$$
 
 其中 d_k 表示 Key 向量维度。
 
@@ -182,10 +193,19 @@ final_weights = torch.softmax(
 
 ## 9. 下一步
 
-Day47：LLM 基础
+[[notes/Day47 - LLM Basics 大语言模型基础|Day47 · LLM 基础]]
 
 重点理解语言模型如何利用 Transformer，根据上下文预测下一个 Token，以及训练和推理之间的区别。
 
 **本日总结：**
 
 通过 Day46 的学习，我掌握了 Attention 的核心数学流程，并能够使用 PyTorch 实现简化的 Scaled Dot-Product Attention。这是后续理解 GPT、Qwen 等大语言模型的重要基础。
+
+## 参考资料
+
+- [Attention Is All You Need · §3.2.1](https://arxiv.org/html/1706.03762v7)
+
+## 知识关联
+
+- [[maps/Transformer与LLM基础|Transformer 与 LLM 基础]]
+- 关联笔记 · [[notes/Day43 - Transformer 架构入门|Day43 · 注意力与因果掩码]]

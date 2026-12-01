@@ -1,3 +1,12 @@
+---
+tags:
+  - 主题/RAG
+  - 类型/每日笔记
+aliases:
+  - "Day50"
+---
+
+# Day50 - RAG Basics
 
 ## 学习信息
 
@@ -22,7 +31,7 @@ RAG：Retrieval-Augmented Generation（检索增强生成）。
     
 - 接入私人知识库
     
-- 降低模型幻觉
+- 为回答提供可核对的上下文，实际效果取决于检索、上下文和生成质量
     
 - 无须重新训练大语言模型即可利用外部资料
     
@@ -35,7 +44,7 @@ RAG：Retrieval-Augmented Generation（检索增强生成）。
 |Augmentation|增强|将资料与问题组合为 Prompt|
 |Generation|生成|使用 LLM 生成回答|
 
-## 3. RAG 两个工作阶段
+## 3. 向量检索型 RAG 的两个阶段
 
 ### Indexing（索引阶段）
 
@@ -45,13 +54,13 @@ RAG：Retrieval-Augmented Generation（检索增强生成）。
 
 用户问题 → 问题向量化 → 相似度检索 → Top-K 资料 → Prompt → LLM → 回答
 
-知识库没有发生变化时，可以复用已有索引。
+文档、切分方式和 Embedding 模型及编码配置保持一致时，可以复用已有索引。下面的练习使用内存中的文本列表做关键词查找，暂时用不到向量索引。
 
 ## 4. 今日代码实践
 
 使用 Python 和本地 Qwen2.5-0.5B-Instruct 实现简易 RAG。
 
-本次采用关键词匹配，尚未使用语义检索和向量数据库。
+代码用 `query in doc` 在内存中的 5 条文本中逐条做区分大小写的子串匹配。`query` 是硬编码的检索词，`question` 是单独传给模型的问题。命中结果按原顺序拼接，向量化、排序和 Top-K 留待后续练习。
 
 ### 关键词检索
 
@@ -131,6 +140,8 @@ if not retrieved_docs:
 
 ## 5. 实际测试结果
 
+当前[练习脚本](../code/day50_RAG%20basics/main.py)固定使用 `query = "Docker"`。知识库中的 5 条文本均无匹配，所以该脚本在导入 `torch` 和加载模型前结束。下表也记录了此前切换检索词或补充参考资料时的结果。
+
 |测试内容|结果|
 |---|---|
 |关键词检索|成功|
@@ -139,7 +150,7 @@ if not retrieved_docs:
 |初次 RAG 回答|出现幻觉|
 |补充参考资料后|正确回答|
 |Docker 知识库外问题|模型未遵守拒答指令|
-|添加空检索护栏后|成功拒绝回答|
+|添加空检索护栏后|程序在生成前返回无匹配提示|
 
 ## 6. 易错点与薄弱知识
 
@@ -176,6 +187,15 @@ Prompt 约束不一定可靠，可以通过程序逻辑添加 Guardrail（护栏
 
 ## 8. 下一步
 
-Day51：Document Loading（文档加载）。
+计划学习 Day51 的 Document Loading（文档加载）。
 
 学习如何读取真实文件，为建立本地知识库做准备。
+
+## 参考资料
+
+- [Lewis 等 · Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)
+
+## 知识关联
+
+- [[maps/RAG与知识库|RAG 与知识库]]
+- 关联笔记 · [[notes/Day45 - Embedding 词嵌入|Day45 · 向量检索基础]] · [[notes/Day48 - LLM Inference 本地大语言模型推理|Day48 · 本地 LLM 推理]]

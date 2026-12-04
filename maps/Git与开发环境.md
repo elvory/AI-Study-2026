@@ -12,9 +12,10 @@ tags:
 
 ## 学习记录
 
-- [[notes/Day01-搭建环境和了解git|Day01-搭建环境和了解git]]
-- [[notes/Day02-git基础|Day02-git基础]]
+- [[Day01-搭建环境和了解git|Day01-搭建环境和了解git]]
+- [[Day02-git基础|Day02-git基础]]
 
 ## 关联知识
 
 - [[Git基础|Git 常用命令与个人理解]]
+- [[knowledge/Git/Git进阶指令与实践|Git 进阶指令与实践]] · 分支协作、远端同步、撤销救援和查找问题提交。

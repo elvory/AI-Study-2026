@@ -24,21 +24,23 @@
 | Day27–35 · [机器学习](./maps/机器学习.md) | scikit-learn KNN、模型评估、交叉验证、GridSearchCV 和决策树 |
 | Day36–42 · [PyTorch 与深度学习](./maps/PyTorch与深度学习.md) | Tensor、自动求导、Dataset / DataLoader 和神经网络训练循环 |
 | Day43–49 · [Transformer 与 LLM 基础](./maps/Transformer与LLM基础.md) | 分词、词嵌入、缩放点积注意力、Token 采样、本地多轮推理与 Week7 复盘 |
-| Day50 · [RAG 与知识库](./maps/RAG与知识库.md) | 关键词检索、参考资料拼接、本地 Qwen 推理与空检索提前退出 |
+| [RAG 与知识库](./maps/RAG与知识库.md) | 检索增强问答、文档加载和来源追溯 |
 
 ### 当前进度
 
-截至 2026-12-01，学习记录更新到 [Day50 · RAG 基础](./notes/Day50%20-%20RAG%20Basics.md)。本次实践用关键词匹配为本地 Qwen 拼接参考资料，并在零命中时提前退出。下一步从读取真实文档开始建立知识库。
+当前主题、最新练习和下一步由对应主题页维护。可以从 [AI 学习总览](./AI学习知识图谱.md) 进入，或直接查看 [RAG 与知识库](./maps/RAG与知识库.md)。
 
 ## 📂 Repository Structure
 
 | 路径 | 说明 |
 |---|---|
 | [code/](./code/) | 每日编程练习及代码实现 |
-| [notes/](./notes/) | 每日学习笔记与总结 |
+| [notes/](./notes/) | 按周归档的每日练习和实验记录，多主题周设子目录，周复盘另有入口 |
+| [knowledge/](./knowledge/) | 可按概念查阅的知识笔记 |
+| [maps/](./maps/) | 主题导航和学习顺序 |
 | [assets/](./assets/) | 学习截图及相关资源 |
-| [Python基础.md](./maps/Python%E5%9F%BA%E7%A1%80.md) | Python 基础知识笔记 |
-| [Git基础.md](./Git基础.md) | Git 版本控制学习笔记 |
+| [Python基础.md](./maps/Python基础.md) | Python 基础主题索引 |
+| [Git基础.md](./knowledge/Git/Git基础.md) | Git 版本控制学习笔记 |
 | [AI学习知识图谱.md](./AI学习知识图谱.md) | Obsidian 学习知识图谱 |
 
 ## 📝 Learning Workflow

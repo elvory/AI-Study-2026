@@ -12,9 +12,9 @@ tags:
 
 ## 学习记录
 
-- [[notes/Day22-NumPy基础|Day22-NumPy基础]]
-- [[notes/Day23 - NumPy 数组操作|Day23 - NumPy 数组操作]]
-- [[notes/Day24 - NumPy索引、切片与广播|Day24 - NumPy索引、切片与广播]]
+- [[notes/Week 04 数组与数据处理/NumPy/Day22-NumPy基础|Day22-NumPy基础]]
+- [[notes/Week 04 数组与数据处理/NumPy/Day23 - NumPy 数组操作|Day23 - NumPy 数组操作]]
+- [[notes/Week 04 数组与数据处理/NumPy/Day24 - NumPy索引、切片与广播|Day24 - NumPy索引、切片与广播]]
 
 ## 关联知识
 

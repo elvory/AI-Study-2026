@@ -98,7 +98,7 @@ for epoch in range(num_epochs):
 
 计算关系：
 
-总训练批次数 = Epoch 数量 × 每轮 Batch 数量。
+$\text{总训练批次数} = \text{Epoch 数量} \times \text{每轮 Batch 数量}$。
 
 ### 5. 梯度清零
 

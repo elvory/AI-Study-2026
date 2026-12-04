@@ -29,7 +29,10 @@ aliases:
 5. optimizer.step()：更新模型参数。
 
 ## 四、SGD 参数更新
-w_new = w_old - lr × grad
+
+$$
+w_{\mathrm{new}} = w_{\mathrm{old}} - \mathrm{lr} \times \mathrm{grad}
+$$
 
 ## 五、重要区别
 - zero_grad()：**清空梯度，不清空权重**。

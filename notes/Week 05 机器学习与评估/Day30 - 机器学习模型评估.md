@@ -63,13 +63,17 @@ print(cm)
 
 公式：
 
-Accuracy = 正确预测数量 / 总预测数量
+$$
+\mathrm{Accuracy} = \frac{\text{正确预测数量}}{\text{总预测数量}}
+$$
 
 例如：
 
 30 条测试数据全部预测正确：
 
-Accuracy = 30 / 30 = 100%
+$$
+\mathrm{Accuracy} = \frac{30}{30} = 100\%
+$$
 
 ## 四、精确率 Precision
 
@@ -79,7 +83,9 @@ Accuracy = 30 / 30 = 100%
 
 公式：
 
-Precision = TP / (TP + FP)
+$$
+\mathrm{Precision} = \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FP}}
+$$
 
 其中：
 
@@ -92,7 +98,9 @@ Precision = TP / (TP + FP)
 
 模型预测了 10 封垃圾邮件，其中 8 封确实是垃圾邮件。
 
-Precision = 8 / 10 = 80%
+$$
+\mathrm{Precision} = \frac{8}{10} = 80\%
+$$
 
 ## 五、召回率 Recall
 
@@ -102,7 +110,9 @@ Precision = 8 / 10 = 80%
 
 公式：
 
-Recall = TP / (TP + FN)
+$$
+\mathrm{Recall} = \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FN}}
+$$
 
 其中：
 
@@ -115,7 +125,9 @@ Recall = TP / (TP + FN)
 
 实际存在 20 封垃圾邮件，模型成功找到 15 封。
 
-Recall = 15 / 20 = 75%
+$$
+\mathrm{Recall} = \frac{15}{20} = 75\%
+$$
 
 ## 六、F1-score
 
@@ -123,7 +135,9 @@ F1-score 是 Precision 和 Recall 的调和平均数。
 
 公式：
 
-F1 = 2 × Precision × Recall / (Precision + Recall)
+$$
+\mathrm{F1} = \frac{2 \times \mathrm{Precision} \times \mathrm{Recall}}{\mathrm{Precision} + \mathrm{Recall}}
+$$
 
 当 Precision 和 Recall 都很高时，F1-score 通常也较高。
 

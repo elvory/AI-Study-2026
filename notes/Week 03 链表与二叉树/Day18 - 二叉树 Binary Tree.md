@@ -150,9 +150,9 @@ BFS 的核心过程：
 
 递归公式：
 
-[  
+$$
 depth(node)=1+\max(depth(left),depth(right))  
-]
+$$
 
 提交代码：
 
